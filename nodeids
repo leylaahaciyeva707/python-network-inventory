@@ -1,6 +1,0 @@
-[
-  "tests/test_scanner.py::test_cidr_is_bounded",
-  "tests/test_scanner.py::test_invalid_target",
-  "tests/test_scanner.py::test_port_validation",
-  "tests/test_scanner.py::test_single_ip"
-]
