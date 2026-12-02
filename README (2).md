@@ -1,28 +1,40 @@
 # Python Network Inventory Scanner
 
-A small, defensive network-inventory utility for systems and networks you own or are explicitly authorized to assess. It checks a user-supplied list of TCP ports using ordinary connection attempts and reports reachable services.
+A defensive TCP inventory tool for networks you own or are explicitly authorized to assess.
 
 ## Features
-- Accepts one IP address or a CIDR network
-- Validates targets with Python's `ipaddress` module
-- Scans only explicitly selected TCP ports
-- Configurable worker count and connection timeout
+- Accepts one IPv4/IPv6 address or a CIDR network
+- Limits CIDR expansion to 256 addresses by default
+- Checks explicitly selected TCP ports using standard connection attempts
+- Configurable timeout and worker count
+- Deterministic result ordering
 - JSON and CSV export
-- No stealth, exploit, brute-force, packet crafting, or vulnerability exploitation
+- No stealth, exploitation, brute-force, or packet crafting
 
-## Quick start
+## Requirements
+- Python 3.10+
+- No runtime third-party dependencies
+
+## Installation
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
-python -m net_inventory 192.0.2.10 --ports 22,80,443 --timeout 0.5
-python -m net_inventory 192.0.2.0/28 --ports 22,80,443 --json inventory.json
+python -m pip install -e ".[dev]"
 ```
 
-## Authorization
-Only scan targets you own or have written permission to assess. Keep the port list narrow and respect organizational rules. The tool limits CIDR expansion to 256 addresses by default.
+## Usage
+```bash
+python -m net_inventory 192.0.2.10 --ports 22,80,443
+python -m net_inventory 192.0.2.0/28 --ports 22,80,443 --json inventory.json
+python -m net_inventory 192.0.2.10 --ports 22,80,443 --csv inventory.csv
+```
+
+On Windows, activate the environment with `.venv\\Scripts\\activate`.
 
 ## Tests
 ```bash
-pytest -q
+python -m pytest -q
 ```
+
+## Authorization and safety
+Only scan systems you own or have written permission to assess. The scanner makes ordinary TCP connection attempts and does not attempt to bypass controls or exploit services. A result marked `closed_or_filtered` cannot distinguish a closed port from one filtered by a firewall.
